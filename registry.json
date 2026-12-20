@@ -1,0 +1,57 @@
+{
+  "name": "AgentControl",
+  "version": "0.1.0",
+  "philosophy": "agent-in-the-loop",
+  "description": "Central HTTP registry for controlling AI agent direction, standards, skills, and project configs.",
+  "entry_points": {
+    "manifest": "./registry.json",
+    "repo_rules": "./AGENTS.md",
+    "readme": "./README.md",
+    "html_index": "./index.html"
+  },
+  "clarity_gate": {
+    "required": true,
+    "rule_url": "./AGENTS.md",
+    "summary": "HARD GATE: Before executing any workflow, writing files, or transitioning between chained workflows, read the target project config and SKILL.md, ask the human for every missing or unclear requirement with zero doubt, present a Confirmed Requirements Checklist, and wait for explicit human confirmation."
+  },
+  "skills": [
+    {
+      "id": "research",
+      "status": "blank",
+      "path": "./skills/research/"
+    },
+    {
+      "id": "writing",
+      "status": "blank",
+      "path": "./skills/writing/"
+    },
+    {
+      "id": "teaching",
+      "status": "blank",
+      "path": "./skills/teaching/"
+    },
+    {
+      "id": "engineering-analysis",
+      "status": "blank",
+      "path": "./skills/engineering-analysis/"
+    },
+    {
+      "id": "head-engineer",
+      "status": "active",
+      "url": "./skills/head-engineer/SKILL.md"
+    },
+    {
+      "id": "learning",
+      "status": "active",
+      "url": "./skills/learning/SKILL.md"
+    }
+  ],
+  "projects": [],
+  "references": [
+    {
+      "id": "agent-in-the-loop",
+      "status": "active",
+      "url": "./references/agent-in-the-loop.md"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AgentControl Registry</title>
+  <meta name="description" content="Machine-readable HTTP endpoint index for AI agents. Human UI intentionally omitted.">
+  <meta name="robots" content="noindex">
+  <link rel="alternate" type="application/json" href="./registry.json" title="Registry Manifest">
+  <link rel="describedby" href="./AGENTS.md" title="Repository Rules">
+</head>
+<body>
+  <main>
+    <h1>AgentControl</h1>
+    <p>Agent-only HTTP instruction registry. Fetch JSON or Markdown directly; do not scrape.</p>
+    <nav>
+      <ul>
+        <li><a href="./registry.json" type="application/json">./registry.json</a> — canonical index</li>
+        <li><a href="./AGENTS.md" type="text/markdown">./AGENTS.md</a> — repository rules</li>
+        <li><a href="./README.md" type="text/markdown">./README.md</a> — overview</li>
+      </ul>
+    </nav>
+    <section id="endpoints">
+      <h2>Endpoints</h2>
+      <ul>
+        <li><code>GET ./registry.json</code></li>
+        <li><code>GET ./AGENTS.md</code></li>
+        <li><code>GET ./skills/{id}/SKILL.md</code></li>
+        <li><code>GET ./projects/{id}/project.json</code></li>
+        <li><code>GET ./projects/{id}/AGENTS.md</code></li>
+        <li><code>GET ./references/{file}</code></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
