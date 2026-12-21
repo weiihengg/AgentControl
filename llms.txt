@@ -10,6 +10,7 @@
 
 ## Active skills
 - [skills/research/SKILL.md](./skills/research/SKILL.md): Exploratory and procedural research workflow with source-by-source dossier, QA, and handoffs
+- [skills/writing/SKILL.md](./skills/writing/SKILL.md): Human-friendly writing workflow with outline gate, everyday analogies, clean visual formatting, and beginner-persona QA
 - [skills/head-engineer/SKILL.md](./skills/head-engineer/SKILL.md): Ticket orchestration, clarity gate, QA, and critique workflow
 - [skills/learning/SKILL.md](./skills/learning/SKILL.md): Study workflow suite router
   - [skills/learning/references/learner-profile.md](./skills/learning/references/learner-profile.md)

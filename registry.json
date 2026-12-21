@@ -24,8 +24,8 @@
     },
     {
       "id": "writing",
-      "status": "blank",
-      "path": "./skills/writing/"
+      "status": "active",
+      "url": "./skills/writing/SKILL.md"
     },
     {
       "id": "teaching",
