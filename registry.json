@@ -2,23 +2,24 @@
   "name": "AgentControl",
   "version": "0.1.0",
   "philosophy": "agent-in-the-loop",
-  "description": "Central HTTP registry for controlling AI agent direction, standards, skills, and project configs.",
+  "description": "HTTP registry for controlling AI agent direction, standards, skills, and project configs.",
   "entry_points": {
     "manifest": "./registry.json",
-    "repo_rules": "./AGENTS.md",
+    "rules": "./AGENTS.md",
+    "llms_txt": "./llms.txt",
     "readme": "./README.md",
-    "html_index": "./index.html"
+    "index": "./index.html"
   },
   "clarity_gate": {
     "required": true,
-    "rule_url": "./AGENTS.md",
-    "summary": "HARD GATE: Before executing any workflow, writing files, or transitioning between chained workflows, read the target project config and SKILL.md, ask the human for every missing or unclear requirement with zero doubt, present a Confirmed Requirements Checklist, and wait for explicit human confirmation."
+    "rule_url": "./AGENTS.md"
   },
   "skills": [
     {
       "id": "research",
-      "status": "blank",
-      "path": "./skills/research/"
+      "status": "active",
+      "url": "./skills/research/SKILL.md",
+      "handoffs": ["teaching", "writing", "planner"]
     },
     {
       "id": "writing",
@@ -29,6 +30,11 @@
       "id": "teaching",
       "status": "blank",
       "path": "./skills/teaching/"
+    },
+    {
+      "id": "planner",
+      "status": "blank",
+      "path": "./skills/planner/"
     },
     {
       "id": "engineering-analysis",
@@ -43,7 +49,14 @@
     {
       "id": "learning",
       "status": "active",
-      "url": "./skills/learning/SKILL.md"
+      "url": "./skills/learning/SKILL.md",
+      "references": [
+        "./skills/learning/references/learner-profile.md",
+        "./skills/learning/references/schedule-sync.md",
+        "./skills/learning/references/preclass-brief.md",
+        "./skills/learning/references/postclass-quiz.md",
+        "./skills/learning/references/last-minute.md"
+      ]
     }
   ],
   "projects": [],

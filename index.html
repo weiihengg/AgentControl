@@ -3,31 +3,48 @@
 <head>
   <meta charset="utf-8">
   <title>AgentControl Registry</title>
-  <meta name="description" content="Machine-readable HTTP endpoint index for AI agents. Human UI intentionally omitted.">
+  <meta name="description" content="Agent-only HTTP endpoint index for AI agents. Fetch JSON or Markdown directly.">
   <meta name="robots" content="noindex">
   <link rel="alternate" type="application/json" href="./registry.json" title="Registry Manifest">
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="LLMs Index">
   <link rel="describedby" href="./AGENTS.md" title="Repository Rules">
 </head>
 <body>
   <main>
     <h1>AgentControl</h1>
-    <p>Agent-only HTTP instruction registry. Fetch JSON or Markdown directly; do not scrape.</p>
-    <nav>
+    <p>Agent-only HTTP instruction registry. Fetch JSON, Markdown, or plain text directly over HTTP GET.</p>
+
+    <section id="entry-points">
+      <h2>Entry Points</h2>
       <ul>
-        <li><a href="./registry.json" type="application/json">./registry.json</a> — canonical index</li>
-        <li><a href="./AGENTS.md" type="text/markdown">./AGENTS.md</a> — repository rules</li>
+        <li><a href="./registry.json" type="application/json">./registry.json</a> — canonical JSON manifest</li>
+        <li><a href="./AGENTS.md" type="text/markdown">./AGENTS.md</a> — entry sequence, clarity gate, QA, and handoffs</li>
+        <li><a href="./llms.txt" type="text/plain">./llms.txt</a> — plain-text AI index</li>
         <li><a href="./README.md" type="text/markdown">./README.md</a> — overview</li>
       </ul>
-    </nav>
-    <section id="endpoints">
-      <h2>Endpoints</h2>
+    </section>
+
+    <section id="skills">
+      <h2>Active Skills</h2>
       <ul>
-        <li><code>GET ./registry.json</code></li>
-        <li><code>GET ./AGENTS.md</code></li>
-        <li><code>GET ./skills/{id}/SKILL.md</code></li>
-        <li><code>GET ./projects/{id}/project.json</code></li>
-        <li><code>GET ./projects/{id}/AGENTS.md</code></li>
-        <li><code>GET ./references/{file}</code></li>
+        <li><a href="./skills/research/SKILL.md" type="text/markdown">./skills/research/SKILL.md</a> — handoffs: teaching, writing, planner</li>
+        <li><a href="./skills/head-engineer/SKILL.md" type="text/markdown">./skills/head-engineer/SKILL.md</a></li>
+        <li><a href="./skills/learning/SKILL.md" type="text/markdown">./skills/learning/SKILL.md</a>
+          <ul>
+            <li><a href="./skills/learning/references/learner-profile.md" type="text/markdown">./skills/learning/references/learner-profile.md</a></li>
+            <li><a href="./skills/learning/references/schedule-sync.md" type="text/markdown">./skills/learning/references/schedule-sync.md</a></li>
+            <li><a href="./skills/learning/references/preclass-brief.md" type="text/markdown">./skills/learning/references/preclass-brief.md</a></li>
+            <li><a href="./skills/learning/references/postclass-quiz.md" type="text/markdown">./skills/learning/references/postclass-quiz.md</a></li>
+            <li><a href="./skills/learning/references/last-minute.md" type="text/markdown">./skills/learning/references/last-minute.md</a></li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <ul>
+        <li><a href="./references/agent-in-the-loop.md" type="text/markdown">./references/agent-in-the-loop.md</a></li>
       </ul>
     </section>
   </main>

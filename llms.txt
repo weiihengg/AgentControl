@@ -1,0 +1,21 @@
+# AgentControl
+
+> HTTP registry for controlling AI agent direction, standards, skills, and project configs (agent-in-the-loop).
+
+## Entry points
+- [registry.json](./registry.json): Canonical JSON discovery manifest
+- [AGENTS.md](./AGENTS.md): Global entry sequence, clarity gate, QA, and handoff rules
+- [README.md](./README.md): Repository overview
+
+## Active skills
+- [skills/research/SKILL.md](./skills/research/SKILL.md): Exploratory and procedural research workflow with source-by-source dossier, QA, and handoffs
+- [skills/head-engineer/SKILL.md](./skills/head-engineer/SKILL.md): Ticket orchestration, clarity gate, QA, and critique workflow
+- [skills/learning/SKILL.md](./skills/learning/SKILL.md): Study workflow suite router
+  - [skills/learning/references/learner-profile.md](./skills/learning/references/learner-profile.md)
+  - [skills/learning/references/schedule-sync.md](./skills/learning/references/schedule-sync.md)
+  - [skills/learning/references/preclass-brief.md](./skills/learning/references/preclass-brief.md)
+  - [skills/learning/references/postclass-quiz.md](./skills/learning/references/postclass-quiz.md)
+  - [skills/learning/references/last-minute.md](./skills/learning/references/last-minute.md)
+
+## References
+- [references/agent-in-the-loop.md](./references/agent-in-the-loop.md): Core operating stance (human is the main character)
