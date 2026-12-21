@@ -5,6 +5,7 @@
 ## Entry points
 - [registry.json](./registry.json): Canonical JSON discovery manifest
 - [AGENTS.md](./AGENTS.md): Global entry sequence, clarity gate, QA, and handoff rules
+- [backup.json](./backup.json): Single-file compiled fallback containing all active rules, skills, projects, and references
 - [README.md](./README.md): Repository overview
 
 ## Active skills

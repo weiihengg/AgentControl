@@ -6,6 +6,7 @@
   "entry_points": {
     "manifest": "./registry.json",
     "rules": "./AGENTS.md",
+    "backup": "./backup.json",
     "llms_txt": "./llms.txt",
     "readme": "./README.md",
     "index": "./index.html"

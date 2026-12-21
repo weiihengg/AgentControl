@@ -11,6 +11,7 @@ Read [`./registry.json`](./registry.json) and [`./AGENTS.md`](./AGENTS.md). Ever
 | Path | Format | Role |
 |---|---|---|
 | `./registry.json` | JSON | Discovery manifest |
+| `./backup.json` | JSON | Single-file compiled fallback (auto-built on push to `main`) |
 | `./AGENTS.md` | Markdown | Entry sequence, clarity gate, QA, handoffs, maintenance |
 | `./index.html` | HTML | Agent-only index (no human UI) |
 | `./skills/{id}/SKILL.md` | Markdown | Reusable workflow & Definition of Done |
