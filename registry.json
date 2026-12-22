@@ -19,44 +19,72 @@
     {
       "id": "research",
       "status": "active",
+      "summary": "Exploratory or procedural topic research producing a QA-verified, source-by-source dossier and handoff packet.",
       "url": "./skills/research/SKILL.md",
       "handoffs": ["teaching", "writing", "planner"]
     },
     {
       "id": "writing",
       "status": "active",
+      "summary": "Human-friendly writing with an outline gate, everyday analogies, clean visual formatting, and beginner-persona QA.",
       "url": "./skills/writing/SKILL.md"
     },
     {
       "id": "teaching",
       "status": "blank",
+      "summary": "Blank placeholder awaiting configuration.",
       "path": "./skills/teaching/"
     },
     {
       "id": "planner",
       "status": "blank",
+      "summary": "Blank placeholder awaiting configuration.",
       "path": "./skills/planner/"
     },
     {
       "id": "engineering-analysis",
       "status": "blank",
+      "summary": "Blank placeholder awaiting configuration.",
       "path": "./skills/engineering-analysis/"
     },
     {
       "id": "head-engineer",
       "status": "active",
+      "summary": "Orchestrates approved engineering tickets across builder, QA, and critique sub-agents through to PR and morning brief.",
       "url": "./skills/head-engineer/SKILL.md"
+    },
+    {
+      "id": "cua",
+      "status": "active",
+      "summary": "Long-run (10+ hr) CUA workflow via cua-driver MCP on an isolated/new desktop with visible agent cursor & status pill, orchestrator + fresh workers, local backup gates, stall watchdogs, screenshots, and user-defined QA.",
+      "url": "./skills/cua/SKILL.md"
     },
     {
       "id": "learning",
       "status": "active",
+      "summary": "Study workflow suite routing to profile, schedule, pre-class brief, post-class quiz, and exam cram sub-workflows.",
       "url": "./skills/learning/SKILL.md",
       "references": [
-        "./skills/learning/references/learner-profile.md",
-        "./skills/learning/references/schedule-sync.md",
-        "./skills/learning/references/preclass-brief.md",
-        "./skills/learning/references/postclass-quiz.md",
-        "./skills/learning/references/last-minute.md"
+        {
+          "url": "./skills/learning/references/learner-profile.md",
+          "summary": "Bootstrap/update learner profile and append questions, gaps, and worked explanations to glossary.md."
+        },
+        {
+          "url": "./skills/learning/references/schedule-sync.md",
+          "summary": "Parse class timetable and map lecture Drive files into schedule.md with 3-week drift checks."
+        },
+        {
+          "url": "./skills/learning/references/preclass-brief.md",
+          "summary": "Generate a short scannable HTML pre-class launchpad brief calibrated to learner profile and gaps."
+        },
+        {
+          "url": "./skills/learning/references/postclass-quiz.md",
+          "summary": "Run a post-class Socratic quiz targeting glossary gaps and log results for future briefs."
+        },
+        {
+          "url": "./skills/learning/references/last-minute.md",
+          "summary": "Semester-compression exam cram sprint: time math, topic triage, past-paper patterns, and Must briefs."
+        }
       ]
     }
   ],
@@ -65,6 +93,7 @@
     {
       "id": "agent-in-the-loop",
       "status": "active",
+      "summary": "Core operating stance: human directs decisions, ambiguities surface at the gate, outputs serve human goals.",
       "url": "./references/agent-in-the-loop.md"
     }
   ]

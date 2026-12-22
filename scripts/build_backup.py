@@ -15,8 +15,72 @@ def read_text(rel_path: str) -> str:
     return target.read_text(encoding="utf-8")
 
 
+def validate(registry: dict) -> list[str]:
+    """Validate required registry fields and relative paths. Returns warnings."""
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    skills_by_id = {}
+    for skill in registry.get("skills", []):
+        sid = skill.get("id")
+        status = skill.get("status")
+        if not sid or status not in ("active", "blank"):
+            errors.append(f"Invalid skill entry (needs id and status active|blank): {skill}")
+            continue
+        if sid in skills_by_id:
+            errors.append(f"Duplicate skill id: {sid}")
+        skills_by_id[sid] = skill
+        if status == "active":
+            if not skill.get("summary", "").strip():
+                errors.append(f"Active skill '{sid}' is missing a non-empty 'summary'.")
+            url = skill.get("url")
+            if not url or not (ROOT / url).resolve().is_file():
+                errors.append(f"Active skill '{sid}' missing valid file url: {url}")
+            for ref_item in skill.get("references", []):
+                if isinstance(ref_item, dict):
+                    rurl = ref_item.get("url")
+                    if not ref_item.get("summary", "").strip():
+                        errors.append(f"Skill '{sid}' reference missing 'summary': {ref_item}")
+                else:
+                    rurl = ref_item
+                if not rurl or not (ROOT / rurl).resolve().is_file():
+                    errors.append(f"Skill '{sid}' reference missing file: {rurl}")
+        else:
+            path = skill.get("path")
+            if not path or not (ROOT / path).resolve().is_dir():
+                errors.append(f"Blank skill '{sid}' missing valid directory path: {path}")
+
+    for sid, skill in skills_by_id.items():
+        for target in skill.get("handoffs", []):
+            if target not in skills_by_id:
+                errors.append(f"Skill '{sid}' handoff target not in registry: {target}")
+            elif skills_by_id[target].get("status") == "blank":
+                warnings.append(f"Skill '{sid}' handoff target '{target}' is still blank.")
+
+    for ref in registry.get("references", []):
+        rid = ref.get("id")
+        if ref.get("status") == "active":
+            if not ref.get("summary", "").strip():
+                errors.append(f"Active reference '{rid}' is missing a non-empty 'summary'.")
+            url = ref.get("url")
+            if not url or not (ROOT / url).resolve().is_file():
+                errors.append(f"Active reference '{rid}' missing valid file url: {url}")
+
+    skills_dir = ROOT / "skills"
+    if skills_dir.is_dir():
+        for child in sorted(skills_dir.iterdir()):
+            if child.is_dir() and child.name not in skills_by_id:
+                errors.append(f"Skill directory not registered in registry.json: ./skills/{child.name}/")
+
+    if errors:
+        raise ValueError("Registry validation failed:\n- " + "\n- ".join(errors))
+    return warnings
+
+
 def build() -> dict:
     registry = json.loads(read_text("registry.json"))
+    for warning in validate(registry):
+        print(f"Warning: {warning}", file=sys.stderr)
 
     rules = {
         "AGENTS.md": read_text("AGENTS.md"),
@@ -28,11 +92,13 @@ def build() -> dict:
             continue
         entry = {
             "url": skill["url"],
+            "summary": skill["summary"],
             "handoffs": skill.get("handoffs", []),
             "content": read_text(skill["url"]),
         }
         refs = {}
-        for ref_path in skill.get("references", []):
+        for ref_item in skill.get("references", []):
+            ref_path = ref_item["url"] if isinstance(ref_item, dict) else ref_item
             refs[ref_path] = read_text(ref_path)
         if refs:
             entry["references"] = refs
@@ -57,6 +123,7 @@ def build() -> dict:
             continue
         references[ref["id"]] = {
             "url": ref["url"],
+            "summary": ref["summary"],
             "content": read_text(ref["url"]),
         }
 

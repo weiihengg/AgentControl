@@ -76,6 +76,7 @@ GitHub Pages serves raw static files verbatim via [`.nojekyll`](./.nojekyll).
 | **Skill** | `research` | Active | [`skills/research/SKILL.md`](./skills/research/SKILL.md) |
 | **Skill** | `writing` | Active | [`skills/writing/SKILL.md`](./skills/writing/SKILL.md) |
 | **Skill** | `head-engineer` | Active | [`skills/head-engineer/SKILL.md`](./skills/head-engineer/SKILL.md) |
+| **Skill** | `cua` | Active | [`skills/cua/SKILL.md`](./skills/cua/SKILL.md) |
 | **Skill** | `learning` | Active | [`skills/learning/SKILL.md`](./skills/learning/SKILL.md) |
 | **Skill** | `teaching` | Blank | `skills/teaching/` |
 | **Skill** | `planner` | Blank | `skills/planner/` |
