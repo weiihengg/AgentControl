@@ -8,27 +8,34 @@ AgentControl separates reusable agent procedures from any single tool or agent r
 
 ## Quick Start
 
-Use whichever mode your agent runtime supports:
+### 1. `curl` mode (recommended for agents with a terminal)
 
-### 1. Single-file fallback (recommended for restricted chat/browse agents)
+Fetch `registry.json` (~1K tokens) first, then `curl` only `AGENTS.md` and the skill(s) your task needs (~3–4K tokens total):
 
-Give your agent **one URL** containing all active rules, skills, projects, and references inline:
+```bash
+# Discover skills & instructions
+curl -sL https://raw.githubusercontent.com/weiihengg/AgentControl/main/registry.json
 
-```text
-https://raw.githubusercontent.com/weiihengg/AgentControl/main/backup.json
+# Fetch rules + only the matching skill
+curl -sL https://raw.githubusercontent.com/weiihengg/AgentControl/main/AGENTS.md
+curl -sL https://raw.githubusercontent.com/weiihengg/AgentControl/main/skills/{id}/SKILL.md
 ```
 
-### 2. Multi-file HTTP mode (recommended for task/work-mode agents)
+**Single-shot fallback** (fetches `AGENTS.md` + all active skills + references in one call, ~15K tokens):
 
-Give your agent the discovery manifest so it loads only what the task needs:
+```bash
+curl -sL https://raw.githubusercontent.com/weiihengg/AgentControl/main/backup.json
+```
+
+### 2. Direct HTTP URLs (no terminal)
 
 | Host | URL |
 |---|---|
-| **GitHub Pages** | `https://weiihengg.github.io/AgentControl/registry.json` |
 | **GitHub Raw** | `https://raw.githubusercontent.com/weiihengg/AgentControl/main/registry.json` |
+| **GitHub Pages** | `https://weiihengg.github.io/AgentControl/registry.json` |
 | **jsDelivr CDN** | `https://cdn.jsdelivr.net/gh/weiihengg/AgentControl@main/registry.json` |
 
-> Some hosted agent browsers block `*.github.io` subdomains or cannot resolve relative links (`./...`). In those environments, use the `raw.githubusercontent.com` URL for `backup.json`.
+> Some hosted chat agents use cached/pre-crawled web fetchers that block `raw.githubusercontent.com`, `cdn.jsdelivr.net`, or unindexed `*.github.io` pages. In those environments, upload/paste `backup.json` (or the needed `SKILL.md`) directly, or connect the GitHub repo.
 
 ---
 

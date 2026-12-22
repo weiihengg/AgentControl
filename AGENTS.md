@@ -4,6 +4,8 @@ Repository protocol for agents executing workflows from this registry. The human
 
 ## 1. Entry sequence
 
+When fetching remotely, prefer `curl -sL` against the same base URL (e.g., `https://raw.githubusercontent.com/weiihengg/AgentControl/main/`) to load only what you need:
+
 1. Read `./registry.json` to map the human's **goal** to matching skills and tools.
 2. Read the active project's `./projects/{id}/project.json` and referenced `.md` files (when project-scoped).
 3. Read each active skill's `./skills/{id}/SKILL.md`.

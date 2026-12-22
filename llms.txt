@@ -3,6 +3,7 @@
 > HTTP registry for controlling AI agent direction, standards, skills, and project configs (agent-in-the-loop).
 
 ## Entry points
+- Recommended fetch (terminal agents): `curl -sL https://raw.githubusercontent.com/weiihengg/AgentControl/main/registry.json` (then fetch only `AGENTS.md` + needed `SKILL.md` from the same base URL; single-shot fallback: `backup.json`)
 - [registry.json](./registry.json): Canonical JSON discovery manifest
 - [AGENTS.md](./AGENTS.md): Global entry sequence, clarity gate, QA, and handoff rules
 - [backup.json](./backup.json): Single-file compiled fallback containing all active rules, skills, projects, and references
