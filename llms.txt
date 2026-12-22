@@ -1,6 +1,6 @@
 # AgentControl
 
-> HTTP instruction index for AI agents (agent-in-the-loop): global rules, reusable skills, and project configs.
+> HTTP instruction index for AI agents (human-in-the-loop): global rules, reusable skills, and project configs.
 
 ## How to use
 1. Read `./AGENTS.md` first (clarity gate, drift guardrails, QA, handoffs, and safety boundaries).
@@ -27,6 +27,3 @@
 
 ## Blank skill slots
 - `skills/planner/`: Placeholder awaiting configuration
-
-## References
-- [references/agent-in-the-loop.md](./references/agent-in-the-loop.md): The human is the main character. Agents operate inside the human's loop: structuring, verifying, and executing work that the human directs and approves.

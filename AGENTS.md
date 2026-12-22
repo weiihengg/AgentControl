@@ -1,6 +1,6 @@
 # AgentControl
 
-Repository protocol for agents executing workflows from this registry. The human directs every goal, decision, and approval (**agent-in-the-loop**).
+Repository protocol for agents executing workflows from this registry. The human directs every goal, decision, and approval (**human-in-the-loop**).
 
 ## 1. Entry sequence
 

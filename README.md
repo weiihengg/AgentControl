@@ -1,6 +1,6 @@
 # AgentControl
 
-HTTP-distributed rules, skills, and project configurations for AI agents. **Agent-in-the-loop** — the human directs every goal, decision, and approval.
+HTTP-distributed rules, skills, and project configurations for AI agents. **Human-in-the-loop** — the human directs every goal, decision, and approval.
 
 AgentControl keeps everything minimal: one auto-compiled **`llms.txt`** index fetched via `curl`, plus Markdown rules and skills.
 

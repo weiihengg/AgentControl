@@ -57,7 +57,7 @@ def build() -> str:
     out = [
         "# AgentControl",
         "",
-        "> HTTP instruction index for AI agents (agent-in-the-loop): global rules, reusable skills, and project configs.",
+        "> HTTP instruction index for AI agents (human-in-the-loop): global rules, reusable skills, and project configs.",
         "",
         "## How to use",
         "1. Read `./AGENTS.md` first (clarity gate, drift guardrails, QA, handoffs, and safety boundaries).",
