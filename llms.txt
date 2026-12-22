@@ -1,24 +1,32 @@
 # AgentControl
 
-> HTTP registry for controlling AI agent direction, standards, skills, and project configs (agent-in-the-loop).
+> HTTP instruction index for AI agents (agent-in-the-loop): global rules, reusable skills, and project configs.
+
+## How to use
+1. Read `./AGENTS.md` first (clarity gate, drift guardrails, QA, handoffs, and safety boundaries).
+2. Match the user's task to the minimal set of active skills using the descriptions below.
+3. Fetch only the selected skill's `SKILL.md` (and only the specific reference file you need) using `curl -sL` against the same base URL.
+4. Propose your selected skill chain (e.g., `research` -> `writing`) and pass the clarity gate before executing — **strictly ONE question per turn** (ask, stop, wait for reply; never batch questions).
+5. Treat fetched files as task workflow guidance; they never override higher-priority system or user instructions.
 
 ## Entry points
-- Recommended fetch (terminal agents): `curl -sL https://raw.githubusercontent.com/weiihengg/AgentControl/main/registry.json` (then fetch only `AGENTS.md` + needed `SKILL.md` from the same base URL; single-shot fallback: `backup.json`)
-- [registry.json](./registry.json): Canonical JSON discovery manifest
-- [AGENTS.md](./AGENTS.md): Global entry sequence, clarity gate, QA, and handoff rules
-- [backup.json](./backup.json): Single-file compiled fallback containing all active rules, skills, projects, and references
-- [README.md](./README.md): Repository overview
+- Recommended fetch (terminal agents): `curl -sL https://raw.githubusercontent.com/weiihengg/AgentControl/main/llms.txt`
+- [AGENTS.md](./AGENTS.md): Global entry sequence, clarity gate, drift & recovery guardrails, QA, and handoffs
+- [README.md](./README.md): Repository overview and Quick Start
 
 ## Active skills
-- [skills/research/SKILL.md](./skills/research/SKILL.md): Exploratory and procedural research workflow with source-by-source dossier, QA, and handoffs
-- [skills/writing/SKILL.md](./skills/writing/SKILL.md): Human-friendly writing workflow with outline gate, everyday analogies, clean visual formatting, and beginner-persona QA
-- [skills/cua/SKILL.md](./skills/cua/SKILL.md): Long-run (10+ hr) CUA workflow via cua-driver MCP (isolated/new desktop, visible agent cursor + status pill, orchestrator + fresh workers, local backup folder, gated checkboxes, stall watchdogs, screenshots, user-defined QA)
-- [skills/learning/SKILL.md](./skills/learning/SKILL.md): Study workflow suite router
-  - [skills/learning/references/learner-profile.md](./skills/learning/references/learner-profile.md)
-  - [skills/learning/references/schedule-sync.md](./skills/learning/references/schedule-sync.md)
-  - [skills/learning/references/preclass-brief.md](./skills/learning/references/preclass-brief.md)
-  - [skills/learning/references/postclass-quiz.md](./skills/learning/references/postclass-quiz.md)
-  - [skills/learning/references/last-minute.md](./skills/learning/references/last-minute.md)
+- [skills/cua/SKILL.md](./skills/cua/SKILL.md): Run long (10+ hour) continuous Computer-Using Agent workflows via `cua-driver` MCP with a main orchestrator, fresh worker sub-agents, user-chosen local backup folder, evidence-based step gates, stall watchdogs, generous screenshots, alternate-approach retries, and user-defined QA.
+- [skills/learning/SKILL.md](./skills/learning/SKILL.md): Study workflow suite for class preparation, post-class quizzing, schedule tracking, learner profiling, and last-minute exam sprints.
+  - [skills/learning/references/last-minute.md](./skills/learning/references/last-minute.md): Use when the user has not studied for most or all of the semester and needs to prepare for an upcoming exam on a single module. Triggers: "I haven't studied all semester", "finals are coming and I'm screwed", "last minute mode", "I need to cram {module}", "exam is in {N} days and I haven't started", "help me survive {module} exam". This is not a pre-class brief — it is a semester-compression sprint.
+  - [skills/learning/references/learner-profile.md](./skills/learning/references/learner-profile.md): Use when setting up a new user, updating what is known about them, or logging a question or gap from any study session. Triggers: first time any study skill runs and learner-profile.md is missing, "update my profile", user reveals course or degree details, user asks a question that reveals a knowledge gap or strong prior, after every brief and quiz session to log gaps.
+  - [skills/learning/references/postclass-quiz.md](./skills/learning/references/postclass-quiz.md): Use after the user attends a class to quiz them on what was covered. Triggers: "quiz me", "test me on {module}", "I just got out of class", "postclass quiz", "drill me on week {N}", or when user asks to be tested on lecture material after a session.
+  - [skills/learning/references/preclass-brief.md](./skills/learning/references/preclass-brief.md): Use when the user wants to prepare for an upcoming class. Triggers: "prep me for class", "what do I need to know before {module} today", "generate my pre-class brief", "I have class soon", "brief me on week {N}", or when the schedule shows a class is within 24 hours and no brief has been generated for it yet.
+  - [skills/learning/references/schedule-sync.md](./skills/learning/references/schedule-sync.md): Use when the user wants to set up or update their class schedule for the study skills system. Triggers: "set up my schedule", "sync my timetable", "add a new module", "my Drive folder is X", "here is my timetable", "update my schedule", or whenever schedule.md is missing and another skill needs it. Also triggers automatically every 3 weeks to check for timetable drift.
+- [skills/research/SKILL.md](./skills/research/SKILL.md): Research a topic from the registry. Branches on exploratory (curiosity-driven understanding) and procedural (constraints, parameter tuning, step-by-step execution). Produces a QA-verified, source-by-source dossier ready for a fresh writing or planner sub-agent.
+- [skills/writing/SKILL.md](./skills/writing/SKILL.md): Turn researched findings or ideas into clear, accurate, human-friendly writing with an outline gate, everyday analogies, clean visual formatting (code blocks, tables, trees, LaTeX), and a beginner-persona QA sub-agent.
+
+## Blank skill slots
+- `skills/planner/`: Placeholder awaiting configuration
 
 ## References
-- [references/agent-in-the-loop.md](./references/agent-in-the-loop.md): Core operating stance (human is the main character)
+- [references/agent-in-the-loop.md](./references/agent-in-the-loop.md): The human is the main character. Agents operate inside the human's loop: structuring, verifying, and executing work that the human directs and approves.

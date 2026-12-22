@@ -1,18 +1,18 @@
-name: Build backup.json
+name: Build llms.txt
 
 on:
   push:
     branches:
       - main
     paths-ignore:
-      - "backup.json"
+      - "llms.txt"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-backup:
+  build-llms:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -23,17 +23,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build backup.json
-        run: python3 scripts/build_backup.py
+      - name: Build llms.txt
+        run: python3 scripts/build_llms.py
 
-      - name: Commit backup.json if changed
+      - name: Commit llms.txt if changed
         run: |
-          if git diff --quiet backup.json; then
-            echo "backup.json is already up to date."
+          if git diff --quiet llms.txt; then
+            echo "llms.txt is already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add backup.json
-          git commit -m "chore: rebuild backup.json [skip ci]"
+          git add llms.txt
+          git commit -m "chore: rebuild llms.txt [skip ci]"
           git push
