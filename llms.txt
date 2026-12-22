@@ -11,7 +11,6 @@
 ## Active skills
 - [skills/research/SKILL.md](./skills/research/SKILL.md): Exploratory and procedural research workflow with source-by-source dossier, QA, and handoffs
 - [skills/writing/SKILL.md](./skills/writing/SKILL.md): Human-friendly writing workflow with outline gate, everyday analogies, clean visual formatting, and beginner-persona QA
-- [skills/head-engineer/SKILL.md](./skills/head-engineer/SKILL.md): Ticket orchestration, clarity gate, QA, and critique workflow
 - [skills/cua/SKILL.md](./skills/cua/SKILL.md): Long-run (10+ hr) CUA workflow via cua-driver MCP (isolated/new desktop, visible agent cursor + status pill, orchestrator + fresh workers, local backup folder, gated checkboxes, stall watchdogs, screenshots, user-defined QA)
 - [skills/learning/SKILL.md](./skills/learning/SKILL.md): Study workflow suite router
   - [skills/learning/references/learner-profile.md](./skills/learning/references/learner-profile.md)

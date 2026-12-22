@@ -36,16 +36,15 @@ Give your agent the discovery manifest so it loads only what the task needs:
 
 ```text
 Goal ─► Discover (registry.json) ─► Clarity Gate ─► Execute ─► QA Sub-Agent ─► Fresh Handoff
-                                     (human approves                            (teaching |
-                                      checklist)                                 writing |
-                                                                                 planner)
+                                     (human approves                            (writing |
+                                      checklist)                                 planner)
 ```
 
 1. **Discover & Plan** — Read `registry.json` and `AGENTS.md` to map the human's goal to matching skills and tools.
 2. **Clarity Gate** — Surface every missing or ambiguous requirement from the active project config and `SKILL.md`. Present a **confirmed checklist** and wait for explicit human approval before executing.
 3. **Execute** — Run the approved workflow within confirmed scope and budget.
 4. **QA Sub-Agent** — Dispatch a separate QA sub-agent against the skill's Definition of Done before reporting completion.
-5. **Fresh Handoff** — Dispatch downstream stages (`teaching`, `writing`, `planner`) as fresh sub-agents with a clean context window and an organized packet. Re-run the clarity gate at each stage transition.
+5. **Fresh Handoff** — Dispatch downstream stages (`writing`, `planner`) as fresh sub-agents with a clean context window and an organized packet. Re-run the clarity gate at each stage transition.
 
 Priority order: **system/user instructions > `AGENTS.md` > project config > `SKILL.md` > `references/`.**
 
@@ -75,12 +74,9 @@ GitHub Pages serves raw static files verbatim via [`.nojekyll`](./.nojekyll).
 |---|---|---|---|
 | **Skill** | `research` | Active | [`skills/research/SKILL.md`](./skills/research/SKILL.md) |
 | **Skill** | `writing` | Active | [`skills/writing/SKILL.md`](./skills/writing/SKILL.md) |
-| **Skill** | `head-engineer` | Active | [`skills/head-engineer/SKILL.md`](./skills/head-engineer/SKILL.md) |
 | **Skill** | `cua` | Active | [`skills/cua/SKILL.md`](./skills/cua/SKILL.md) |
 | **Skill** | `learning` | Active | [`skills/learning/SKILL.md`](./skills/learning/SKILL.md) |
-| **Skill** | `teaching` | Blank | `skills/teaching/` |
 | **Skill** | `planner` | Blank | `skills/planner/` |
-| **Skill** | `engineering-analysis` | Blank | `skills/engineering-analysis/` |
 | **Project** | — | Blank | `projects/` |
 | **Reference** | `agent-in-the-loop` | Active | [`references/agent-in-the-loop.md`](./references/agent-in-the-loop.md) |
 

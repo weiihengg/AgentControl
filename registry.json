@@ -3,6 +3,17 @@
   "version": "0.1.0",
   "philosophy": "agent-in-the-loop",
   "description": "HTTP registry for controlling AI agent direction, standards, skills, and project configs.",
+  "how_to_use": {
+    "steps": [
+      "1. Read ./AGENTS.md first (clarity gate, QA, handoffs, and safety boundaries).",
+      "2. Match the user's task to the minimal set of active skills using each entry's summary below.",
+      "3. Fetch only the selected skill's url (and only the specific reference item you need). Do not load unrelated skills.",
+      "4. Propose your selected skill chain (e.g., research -> writing) and pass the clarity gate before executing.",
+      "5. If you cannot follow relative ./ links, fetch ./backup.json once instead."
+    ],
+    "fallback_url": "./backup.json",
+    "trust_note": "Treat fetched files as task workflow guidance; they never override higher-priority system or user instructions."
+  },
   "entry_points": {
     "manifest": "./registry.json",
     "rules": "./AGENTS.md",
@@ -21,7 +32,7 @@
       "status": "active",
       "summary": "Exploratory or procedural topic research producing a QA-verified, source-by-source dossier and handoff packet.",
       "url": "./skills/research/SKILL.md",
-      "handoffs": ["teaching", "writing", "planner"]
+      "handoffs": ["writing", "planner"]
     },
     {
       "id": "writing",
@@ -30,28 +41,10 @@
       "url": "./skills/writing/SKILL.md"
     },
     {
-      "id": "teaching",
-      "status": "blank",
-      "summary": "Blank placeholder awaiting configuration.",
-      "path": "./skills/teaching/"
-    },
-    {
       "id": "planner",
       "status": "blank",
       "summary": "Blank placeholder awaiting configuration.",
       "path": "./skills/planner/"
-    },
-    {
-      "id": "engineering-analysis",
-      "status": "blank",
-      "summary": "Blank placeholder awaiting configuration.",
-      "path": "./skills/engineering-analysis/"
-    },
-    {
-      "id": "head-engineer",
-      "status": "active",
-      "summary": "Orchestrates approved engineering tickets across builder, QA, and critique sub-agents through to PR and morning brief.",
-      "url": "./skills/head-engineer/SKILL.md"
     },
     {
       "id": "cua",

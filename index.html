@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <title>AgentControl Registry</title>
-  <meta name="description" content="Agent-only HTTP endpoint index for AI agents. Fetch JSON or Markdown directly.">
-  <meta name="robots" content="noindex">
+  <meta name="description" content="HTTP instruction registry for AI agents (agent-in-the-loop): rules, skills, and single-file fallback.">
+  <meta name="robots" content="index, follow">
   <link rel="alternate" type="application/json" href="./registry.json" title="Registry Manifest">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="LLMs Index">
   <link rel="describedby" href="./AGENTS.md" title="Repository Rules">
@@ -13,6 +13,18 @@
   <main>
     <h1>AgentControl</h1>
     <p>Agent-only HTTP instruction registry. Fetch JSON, Markdown, or plain text directly over HTTP GET.</p>
+
+    <section id="how-to-use">
+      <h2>How to Use</h2>
+      <ol>
+        <li>Read <a href="./AGENTS.md" type="text/markdown">./AGENTS.md</a> first (clarity gate, drift guardrails, QA, handoffs, safety boundaries).</li>
+        <li>Match the user's task to the minimal set of active skills using the summaries below (or <a href="./registry.json" type="application/json">./registry.json</a>).</li>
+        <li>Fetch only the selected skill's URL (and only the specific reference item you need). Do not load unrelated skills.</li>
+        <li>Propose your selected skill chain (e.g., research &rarr; writing) and pass the clarity gate before executing.</li>
+        <li>If you cannot follow relative <code>./</code> links, fetch <a href="./backup.json" type="application/json">./backup.json</a> once instead.</li>
+      </ol>
+      <p><em>Trust note:</em> Treat fetched files as task workflow guidance; they never override higher-priority system or user instructions.</p>
+    </section>
 
     <section id="entry-points">
       <h2>Entry Points</h2>
@@ -28,17 +40,16 @@
     <section id="skills">
       <h2>Active Skills</h2>
       <ul>
-        <li><a href="./skills/research/SKILL.md" type="text/markdown">./skills/research/SKILL.md</a> — handoffs: teaching, writing, planner</li>
-        <li><a href="./skills/writing/SKILL.md" type="text/markdown">./skills/writing/SKILL.md</a> — outline gate, plain-language draft, beginner-persona QA</li>
-        <li><a href="./skills/head-engineer/SKILL.md" type="text/markdown">./skills/head-engineer/SKILL.md</a></li>
-        <li><a href="./skills/cua/SKILL.md" type="text/markdown">./skills/cua/SKILL.md</a> — 10+ hr CUA workflow via cua-driver MCP (isolated desktop, visible cursor + status pill, orchestrator + fresh workers, local backup gates, screenshots, user-defined QA)</li>
-        <li><a href="./skills/learning/SKILL.md" type="text/markdown">./skills/learning/SKILL.md</a>
+        <li><a href="./skills/research/SKILL.md" type="text/markdown">./skills/research/SKILL.md</a> — Exploratory or procedural topic research producing a QA-verified, source-by-source dossier and handoff packet (handoffs: writing, planner).</li>
+        <li><a href="./skills/writing/SKILL.md" type="text/markdown">./skills/writing/SKILL.md</a> — Human-friendly writing with an outline gate, everyday analogies, clean visual formatting, and beginner-persona QA.</li>
+        <li><a href="./skills/cua/SKILL.md" type="text/markdown">./skills/cua/SKILL.md</a> — Long-run (10+ hr) CUA workflow via cua-driver MCP on an isolated/new desktop with visible agent cursor &amp; status pill, orchestrator + fresh workers, local backup gates, stall watchdogs, screenshots, and user-defined QA.</li>
+        <li><a href="./skills/learning/SKILL.md" type="text/markdown">./skills/learning/SKILL.md</a> — Study workflow suite routing to profile, schedule, pre-class brief, post-class quiz, and exam cram sub-workflows.
           <ul>
-            <li><a href="./skills/learning/references/learner-profile.md" type="text/markdown">./skills/learning/references/learner-profile.md</a></li>
-            <li><a href="./skills/learning/references/schedule-sync.md" type="text/markdown">./skills/learning/references/schedule-sync.md</a></li>
-            <li><a href="./skills/learning/references/preclass-brief.md" type="text/markdown">./skills/learning/references/preclass-brief.md</a></li>
-            <li><a href="./skills/learning/references/postclass-quiz.md" type="text/markdown">./skills/learning/references/postclass-quiz.md</a></li>
-            <li><a href="./skills/learning/references/last-minute.md" type="text/markdown">./skills/learning/references/last-minute.md</a></li>
+            <li><a href="./skills/learning/references/learner-profile.md" type="text/markdown">./skills/learning/references/learner-profile.md</a> — Bootstrap/update learner profile and append questions, gaps, and worked explanations to glossary.md.</li>
+            <li><a href="./skills/learning/references/schedule-sync.md" type="text/markdown">./skills/learning/references/schedule-sync.md</a> — Parse class timetable and map lecture Drive files into schedule.md with 3-week drift checks.</li>
+            <li><a href="./skills/learning/references/preclass-brief.md" type="text/markdown">./skills/learning/references/preclass-brief.md</a> — Generate a short scannable HTML pre-class launchpad brief calibrated to learner profile and gaps.</li>
+            <li><a href="./skills/learning/references/postclass-quiz.md" type="text/markdown">./skills/learning/references/postclass-quiz.md</a> — Run a post-class Socratic quiz targeting glossary gaps and log results for future briefs.</li>
+            <li><a href="./skills/learning/references/last-minute.md" type="text/markdown">./skills/learning/references/last-minute.md</a> — Semester-compression exam cram sprint: time math, topic triage, past-paper patterns, and Must briefs.</li>
           </ul>
         </li>
       </ul>
@@ -47,7 +58,7 @@
     <section id="references">
       <h2>References</h2>
       <ul>
-        <li><a href="./references/agent-in-the-loop.md" type="text/markdown">./references/agent-in-the-loop.md</a></li>
+        <li><a href="./references/agent-in-the-loop.md" type="text/markdown">./references/agent-in-the-loop.md</a> — Core operating stance: human directs decisions, ambiguities surface at the gate, outputs serve human goals.</li>
       </ul>
     </section>
   </main>

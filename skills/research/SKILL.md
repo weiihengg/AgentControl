@@ -1,6 +1,6 @@
 ---
 name: research
-description: Research a topic from the registry. Branches on exploratory (curiosity-driven understanding) and procedural (constraints, parameter tuning, step-by-step execution). Produces a QA-verified, source-by-source dossier ready for a fresh teaching, writing, or planner sub-agent.
+description: Research a topic from the registry. Branches on exploratory (curiosity-driven understanding) and procedural (constraints, parameter tuning, step-by-step execution). Produces a QA-verified, source-by-source dossier ready for a fresh writing or planner sub-agent.
 ---
 
 # Research
@@ -21,7 +21,7 @@ Confirm these fields in the **confirmed checklist** before searching:
 | **Sources** | Any source restrictions (e.g., peer-reviewed only, official docs only) | All sources accepted |
 | **Budget** | Time limit (e.g., 15 min) and/or minimum source count target (e.g., 20, 100, 1,000+) | Ask |
 | **Output** | Chat reply or file path(s) | Ask |
-| **Handoff** | Fresh downstream branch(es): `teaching`, `writing`, `planner`, or `none` | Ask |
+| **Handoff** | Fresh downstream branch(es): `writing`, `planner`, or `none` | Ask |
 
 **Completion criterion:** Every row is explicitly confirmed (or `[waived: default]`) and the human approved the checklist.
 
@@ -75,7 +75,6 @@ Fix or re-search every failed item before reporting done.
 
 Run the **clarity gate** for the chosen downstream target, then dispatch a **fresh sub-agent** with only the handoff packet and target `SKILL.md`:
 
-- **Teacher** → [`../teaching/SKILL.md`](../teaching/SKILL.md)
 - **Writer** → [`../writing/SKILL.md`](../writing/SKILL.md)
 - **Planner** → [`../planner/SKILL.md`](../planner/SKILL.md)
 

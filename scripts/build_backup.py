@@ -132,6 +132,7 @@ def build() -> dict:
         "version": registry["version"],
         "philosophy": registry["philosophy"],
         "description": "Single-file fallback snapshot of all active AgentControl files for agents that cannot follow relative links.",
+        "how_to_use": registry.get("how_to_use", {}),
         "clarity_gate": registry["clarity_gate"],
         "index": {
             "rules": list(rules.keys()),
