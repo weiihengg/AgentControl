@@ -30,3 +30,6 @@
 
 ## Blank skill slots
 - `skills/planner/`: Placeholder awaiting configuration
+
+## Projects
+- `projects/WaterRocketNozzle/`

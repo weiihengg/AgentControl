@@ -1,0 +1,25 @@
+{
+  "after": {
+    "screenshot": {
+      "status": "captured"
+    },
+    "state": {
+      "classification": "state_capture_disabled",
+      "status": "not_applicable"
+    }
+  },
+  "before": {
+    "screenshot": {
+      "status": "captured"
+    },
+    "state": {
+      "classification": "state_capture_disabled",
+      "status": "not_applicable"
+    }
+  },
+  "click": {
+    "source_image": "before.png",
+    "status": "captured"
+  },
+  "schema": "cua-turn-evidence/v1"
+}

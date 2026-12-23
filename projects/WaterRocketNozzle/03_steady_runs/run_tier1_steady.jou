@@ -1,0 +1,61 @@
+; =============================================================================
+; Ansys Fluent Tier 1 Steady-State Screening Journal (2D Axisymmetric, 3 CPUs)
+; Project: AeroNotts Water Rocket Nozzle Optimization (Athena V1.1g, Dt=21.91mm)
+; Usage: Launch Fluent 2D Double Precision with `-t3`, load your `.msh` file,
+;        then File -> Read -> Journal -> run_tier1_steady.jou
+; =============================================================================
+
+; 1. Solver & Axisymmetric Formulation
+/define/models/solver/pressure-based yes
+/define/models/axisymmetric yes
+/define/models/steady yes
+
+; 2. Turbulence Model: k-omega SST (with automatic wall treatment for y+ ~ 1)
+/define/models/viscous/kw-sst yes
+
+; 3. Material: Liquid Water at 25 C (rho = 997 kg/m^3, mu = 8.90e-4 Pa-s)
+/define/materials/copy fluid water-liquid
+/define/materials/change-create water-liquid water-liquid yes constant 997 no no yes constant 0.00089 no no no
+/define/boundary-conditions/fluid surface_body yes water-liquid no no no no 0 no 0 no 0 no 0 no 0 no 1 no no no no no
+
+; 4. Operating Conditions (101,325 Pa ambient)
+/define/operating-conditions/operating-pressure 101325
+
+; 5. Boundary Conditions
+; Inlet: 10.0 bar gauge (1,000,000 Pa), 5% turbulence intensity, 0.055 m hydraulic dia
+/define/boundary-conditions/pressure-inlet inlet yes no 1000000 no 1000000 no 0 no yes no no yes 5 0.055
+
+; Outlet (ambient plenum far-field): 0 Pa gauge
+/define/boundary-conditions/pressure-outlet outlet yes no 0 no yes no no yes 5 0.02191 yes no no no
+
+; Nozzle Wall: FDM 3D-printed surface roughness ks = 0.05 mm (5e-5 m), Cs = 0.5
+/define/boundary-conditions/wall nozzle_wall no no no no no 0 no 0.00005 no 0.5
+
+; 6. Pressure-Velocity Coupling & 2nd-Order Numerics
+/solve/set/p-v-coupling 24
+/solve/set/discretization-scheme/pressure 12
+/solve/set/discretization-scheme/mom 1
+/solve/set/discretization-scheme/k 1
+/solve/set/discretization-scheme/omega 1
+/solve/set/pseudo-time-method/global-time-step yes yes 1
+
+; 7. Convergence Criteria (Gate 3: all residuals < 1e-5)
+/solve/monitors/residual/convergence-criteria 1e-5 1e-5 1e-5 1e-5 1e-5
+
+; 8. Report Definitions (Mass Flow, Axial Force, Min Wall Pressure, Wall y+)
+/solve/report-definitions/add mdot-in flux-massflow zone-names inlet () q
+/solve/report-definitions/add mdot-out flux-massflow zone-names outlet () q
+/solve/report-definitions/add pmin-wall surface-facetmin field pressure surface-names nozzle_wall () q
+/solve/report-definitions/add yplus-avg surface-areaavg field y-plus surface-names nozzle_wall () q
+/solve/report-definitions/add yplus-max surface-facetmax field y-plus surface-names nozzle_wall () q
+
+; 9. Hybrid Initialization & Run 500 Iterations
+/solve/initialize/hyb-initialization
+/solve/iterate 500
+
+; 10. Print Gate 2 & Gate 3 Verification Summary to Console
+/report/fluxes/mass-flow yes inlet outlet () no
+/report/forces/wall-forces no nozzle_wall () 1 0 no
+/report/surface-integrals/facet-min nozzle_wall () pressure no
+/report/surface-integrals/area-weighted-avg nozzle_wall () y-plus no
+/report/surface-integrals/facet-max nozzle_wall () y-plus no

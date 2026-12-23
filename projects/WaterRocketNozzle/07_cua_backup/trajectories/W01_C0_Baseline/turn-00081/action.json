@@ -1,0 +1,27 @@
+{
+  "action_truth": {
+    "actual_delivery": "not_applicable",
+    "attempts": [],
+    "delivered_count": null,
+    "detail": null,
+    "effect": "unverifiable",
+    "escalation": null,
+    "evidence": [],
+    "fallbacks": [],
+    "refusal": null,
+    "requested_delivery": "not_applicable",
+    "route": "global_input",
+    "transport": "macos_cg_event_hid"
+  },
+  "arguments": {
+    "key": "w",
+    "scope": "desktop",
+    "session": "water-rocket-cfd"
+  },
+  "result_error": false,
+  "result_summary": "Pressed 'w' on the desktop.",
+  "t_ms_from_session_start": 635699,
+  "t_start_ms_from_session_start": 635502,
+  "timestamp": "2026-12-23T16:34:36.678Z",
+  "tool": "press_key"
+}

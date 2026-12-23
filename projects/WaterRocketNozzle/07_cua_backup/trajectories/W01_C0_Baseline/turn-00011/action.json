@@ -1,0 +1,31 @@
+{
+  "action_truth": {
+    "actual_delivery": "foreground",
+    "attempts": [],
+    "delivered_count": null,
+    "detail": null,
+    "effect": "unverifiable",
+    "escalation": null,
+    "evidence": [],
+    "fallbacks": [],
+    "refusal": null,
+    "requested_delivery": "foreground",
+    "route": "global_input",
+    "transport": "macos_cg_event_hid"
+  },
+  "arguments": {
+    "delivery_mode": "foreground",
+    "pid": 48884,
+    "session": "water-rocket-cfd",
+    "text": "dir \"C:\\Program Files\\ANSYS Inc\" & net use & wmic logicaldisk get caption,volumename",
+    "window_id": 4696,
+    "x": 500,
+    "y": 450
+  },
+  "result_error": false,
+  "result_summary": "📨 Sent (unverified) 84 char(s) via foreground keystrokes (0ms delay). — driver could not confirm; verify via screenshot.",
+  "t_ms_from_session_start": 116558,
+  "t_start_ms_from_session_start": 116077,
+  "timestamp": "2026-12-23T16:25:57.537Z",
+  "tool": "type_text"
+}

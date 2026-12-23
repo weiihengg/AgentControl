@@ -1,0 +1,9 @@
+Candidate,Min_Ortho_Quality,Max_Skewness,mdot_in_kg_s,mdot_out_kg_s,Mass_Imbalance_pct,Cd,Axial_Thrust_N,p_min_Pa,yplus_avg,yplus_max,Gates_1_to_3_Pass
+C0_Baseline_AthenaV11g,,,,,,,,,,,
+C1_Baseline_EdgeFilletR2,,,,,,,,,,,
+C2_Cone12deg_FilletR2,,,,,,,,,,,
+C3_Cone30deg_FilletR2,,,,,,,,,,,
+C4_ASME_Ellipse_L35,,,,,,,,,,,
+C5_Poly5_Bell_L40,,,,,,,,,,,
+C6_Poly5_ShortDiv7deg,,,,,,,,,,,
+C7_Poly5_Div12deg_Eps22,,,,,,,,,,,

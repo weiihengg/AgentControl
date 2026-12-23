@@ -1,0 +1,34 @@
+{
+  "action_truth": {
+    "actual_delivery": "foreground",
+    "attempts": [],
+    "delivered_count": null,
+    "detail": null,
+    "effect": "unverifiable",
+    "escalation": null,
+    "evidence": [],
+    "fallbacks": [],
+    "refusal": null,
+    "requested_delivery": "foreground",
+    "route": "global_input",
+    "transport": "macos_cg_event_hid"
+  },
+  "arguments": {
+    "delivery_mode": "foreground",
+    "pid": 48884,
+    "session": "water-rocket-cfd",
+    "window_id": 4696,
+    "x": 615,
+    "y": 835
+  },
+  "click_point": {
+    "x": 615.0,
+    "y": 835.0
+  },
+  "result_error": false,
+  "result_summary": "✅ Posted click at screen-point (662,932) for pid 48884 (foreground: exact window activated, hardware pointer moved to the target, HID event tap; not driver-verified — confirm via screenshot).",
+  "t_ms_from_session_start": 31515,
+  "t_start_ms_from_session_start": 30989,
+  "timestamp": "2026-12-23T16:24:32.494Z",
+  "tool": "click"
+}

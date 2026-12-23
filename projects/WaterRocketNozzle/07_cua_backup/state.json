@@ -1,0 +1,35 @@
+{
+  "session_label": "water-rocket-cfd",
+  "status": "IN_PROGRESS_W01_C0_DESKTOP2_FOREGROUND",
+  "orchestrator_mode": "main_orchestrator_plus_fresh_workers",
+  "target_environment": "Omnissa Horizon Client on Desktop 2 -> Ansys Workbench / SpaceClaim / Fluent (3 CPUs)",
+  "display_policy": {
+    "use_virtual_display": false,
+    "target_space": "Desktop 2",
+    "delivery_mode": "background_agent_cursor_only",
+    "agent_cursor_enabled": true,
+    "cursor_badges": "verbose"
+  },
+  "horizon_shared_path_windows": "TBD_CONFIRM_BEFORE_START",
+  "watchdog": {
+    "max_unchanged_snapshots": 2,
+    "solver_poll_interval_sec": 25,
+    "max_hung_solver_polls": 3,
+    "alternate_approach_ladder": [
+      "script_or_tui",
+      "windows_keyboard_shortcut",
+      "zoomed_pixel_click",
+      "pause_and_escalate"
+    ]
+  },
+  "screenshot_policy": {
+    "per_turn_trajectory_recording": true,
+    "mandatory_milestone_screenshots_per_candidate": 18,
+    "error_diagnostic_screenshot_on_stall_or_popup": true
+  },
+  "active_phase": "Phase 2 - Tier 1 Steady Screening",
+  "next_worker_brief": "07_cua_backup/handoffs/W01_C0_Baseline_brief.md",
+  "next_candidate": "C0_Baseline_AthenaV11g",
+  "completed_candidates": [],
+  "qa_subagent_passed": false
+}

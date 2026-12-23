@@ -1,0 +1,13 @@
+{
+  "arguments": {
+    "pid": 48884,
+    "session": "water-rocket-cfd",
+    "window_id": 4696
+  },
+  "result_error": false,
+  "result_summary": "Brought exact window 4696 for pid 48884 to the foreground.",
+  "t_ms_from_session_start": 746597,
+  "t_start_ms_from_session_start": 746427,
+  "timestamp": "2026-12-23T16:36:27.576Z",
+  "tool": "bring_to_front"
+}

@@ -1,0 +1,34 @@
+{
+  "action_truth": {
+    "actual_delivery": "foreground",
+    "attempts": [],
+    "delivered_count": null,
+    "detail": null,
+    "effect": "unverifiable",
+    "escalation": null,
+    "evidence": [],
+    "fallbacks": [],
+    "refusal": null,
+    "requested_delivery": "foreground",
+    "route": "global_input",
+    "transport": "macos_cg_event_hid"
+  },
+  "arguments": {
+    "delivery_mode": "foreground",
+    "pid": 48884,
+    "session": "water-rocket-cfd",
+    "window_id": 4696,
+    "x": 615,
+    "y": 835
+  },
+  "click_point": {
+    "x": 615.0,
+    "y": 835.0
+  },
+  "result_error": true,
+  "result_summary": "No screenshot of window 4696 in this session: it has not been read yet. Call get_window_state(pid:48884, window_id:4696) and take x,y from that window's own screenshot; pixels read off another window's screenshot do not apply to it. Snapshots belong to the session that read them, and an unnamed one-shot CLI call's session ends with that call, so pass the same \"session\" label to get_window_state and to this call.",
+  "t_ms_from_session_start": 16229,
+  "t_start_ms_from_session_start": 16061,
+  "timestamp": "2026-12-23T16:24:17.208Z",
+  "tool": "click"
+}
