@@ -17,13 +17,13 @@ Priority: **system/user instructions > `AGENTS.md` > project config > `SKILL.md`
 
 Every workflow starts at a **gate** before execution, file writes, or stage transitions.
 
+- **Universal clarity rule (ALWAYS ON):** Whenever any requirement is undefined, ambiguous, or assumed, **stop and ask** one focused question (turn-based). Proceed only once every needed detail is explicitly confirmed or `[waived: default]`.
+
 1. **Plan:** State the goal, selected registry skills/tools, and proposed handoff chain (`research` → `writing` | `planner`).
 2. **Extract:** List every required input declared by the active project config and `SKILL.md`.
-3. **Ask (STRICT — ONE QUESTION PER TURN):**
-   - **Hard rule:** Ask **at most 1 question per message**, then **STOP and wait** for the human's answer before asking the next. Never dump a batch/list of questions, and never append "and also..." or "upcoming questions" in the same turn.
-   - **Why:** Turn-based questioning lets each answer sharpen the next question and extracts deeper, more accurate details without overwhelming the human.
-   - **Format:** Concrete numbered options (using the runtime's multiple-choice picker UI when available) alongside a free-text custom option. Record explicit human waivers as `[waived: default]`.
-   - Queue all other missing or ambiguous requirements internally and repeat until zero doubt remains.
+3. **Ask (ONE QUESTION PER TURN):**
+   - Ask **exactly 1 question per message**, then **STOP and wait** for the reply before asking the next (queue remaining gaps internally). End the turn right after that single question.
+   - Format with numbered options (using the runtime's picker UI when available) plus a free-text option. Record explicit waivers as `[waived: default]`.
 4. **Checklist:** Present a single compact **confirmed checklist** covering: goal, selected skills/tools, every confirmed input/constraint/budget/output path, waivers, and next chained stage(s).
 5. **Wait:** Proceed after explicit human approval of the checklist.
 
@@ -33,10 +33,9 @@ Re-run this gate at every downstream stage transition.
 
 ## 3. Drift & recovery guardrails
 
-- **Sequential checklist gate (STRICT — DONE ONE, TICK ONE, THEN NEXT):**
-  - Before starting execution, turn every step of the active skill (explicitly including **`[ ] QA sub-agent`** and **`[ ] Handoff`** when applicable) into a visible `[ ]` checklist (in chat, or in a state file for long/multi-phase runs).
-  - Execute **only the first unchecked `[ ]` item**. Tick it `[x]` **only after** its completion criterion is met with proof (output, file path, or sub-agent verdict). **Never** skip ahead, batch-tick, or silently drop a step.
-  - Show the updated checklist at every phase transition so the next required step (especially QA) cannot be forgotten.
+- **Sequential checklist gate (DONE ONE → TICK ONE → NEXT):**
+  - Before execution, turn every step of the active skill (including **`[ ] QA sub-agent`** and **`[ ] Handoff`**) into a visible `[ ]` checklist (in chat, or in `checklist.md`/`state.md` for long runs).
+  - Work only the **first unchecked `[ ]` item**; tick `[x]` only when its completion criterion is met with proof (output, file path, or sub-agent verdict). Re-show the updated checklist at every phase transition.
 - **Goal & scope lock:** Re-check the confirmed `Goal` (and what's out of scope) at every phase transition. Never silently switch or expand the goal — log side discoveries and ask the human.
 - **Storage path:** For small, quick, or disposable tasks, keep working files in a temporary location (avoid cluttering the repo). For long, multi-phase, or important workflows, ask the human for a specific folder path to store documents, checkpoints, and outputs.
 - **Externalized state:** On multi-step or long runs, write progress to a checklist/state file before resetting context; on resume, re-read the checklist + last saved state before acting.
