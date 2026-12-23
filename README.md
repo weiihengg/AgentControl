@@ -19,7 +19,7 @@ curl -sL https://raw.githubusercontent.com/weiihengg/AgentControl/main/AGENTS.md
 curl -sL https://raw.githubusercontent.com/weiihengg/AgentControl/main/skills/{id}/SKILL.md
 ```
 
-> Some hosted web-chat agents use cached/pre-crawled fetchers that block `raw.githubusercontent.com` or unindexed `*.github.io` pages. In those environments, upload/paste `llms.txt` (or the needed `SKILL.md`) directly, or connect the GitHub repo.
+> Some hosted web-chat agents use cached/pre-crawled fetchers that block `raw.githubusercontent.com`. In those environments, upload/paste `llms.txt` (or the needed `SKILL.md`) directly, or connect the GitHub repo.
 
 ---
 

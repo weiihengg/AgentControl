@@ -33,6 +33,10 @@ Re-run this gate at every downstream stage transition.
 
 ## 3. Drift & recovery guardrails
 
+- **Sequential checklist gate (STRICT — DONE ONE, TICK ONE, THEN NEXT):**
+  - Before starting execution, turn every step of the active skill (explicitly including **`[ ] QA sub-agent`** and **`[ ] Handoff`** when applicable) into a visible `[ ]` checklist (in chat, or in a state file for long/multi-phase runs).
+  - Execute **only the first unchecked `[ ]` item**. Tick it `[x]` **only after** its completion criterion is met with proof (output, file path, or sub-agent verdict). **Never** skip ahead, batch-tick, or silently drop a step.
+  - Show the updated checklist at every phase transition so the next required step (especially QA) cannot be forgotten.
 - **Goal & scope lock:** Re-check the confirmed `Goal` (and what's out of scope) at every phase transition. Never silently switch or expand the goal — log side discoveries and ask the human.
 - **Storage path:** For small, quick, or disposable tasks, keep working files in a temporary location (avoid cluttering the repo). For long, multi-phase, or important workflows, ask the human for a specific folder path to store documents, checkpoints, and outputs.
 - **Externalized state:** On multi-step or long runs, write progress to a checklist/state file before resetting context; on resume, re-read the checklist + last saved state before acting.
@@ -41,7 +45,7 @@ Re-run this gate at every downstream stage transition.
 
 ## 4. QA and handoffs
 
-- **QA:** Dispatch a separate **QA sub-agent** after every major workflow output. Assign it the **persona** defined by the active skill (a realistic critic role that exposes blind spots), and pass only the completed artifact and the skill's Definition of Done. Resolve every failed check before reporting completion or handing off.
+- **QA (MANDATORY — NO SELF-GRADING):** A workflow is **NOT complete** while `[ ] QA sub-agent` is unchecked (unless the human explicitly waived QA as `[waived: no QA]`). Dispatch a separate **QA sub-agent** after every major workflow output, assign it the **persona** defined by the active skill (a realistic critic role that exposes blind spots), and pass only the completed artifact and the skill's Definition of Done. Resolve every failed check before ticking `[x]` or handing off.
 - **Handoff:** Dispatch every downstream stage (`writing`, `planner`) as a **fresh sub-agent** with a clean context window, explicit goal, target `SKILL.md`, and organized packet.
 
 ## 5. Maintenance
