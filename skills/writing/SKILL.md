@@ -41,8 +41,12 @@ Confirm these fields in the **confirmed checklist** (ask one missing field per t
    - **Trees / branches / hierarchies** → monospace tree inside a fenced code block
    - **Math / equations** → LaTeX (`$...$` inline, `$$...$$` display)
    - **Flow** → short paragraphs, clear headings, logical progression from one idea to the next
+4. **Equations & calculations** (whenever math or engineering formulas appear):
+   - Write the base equation cleanly in display LaTeX (`$$...$$`), then **define every symbol** beneath it (name, plain-English meaning, and **units**).
+   - Walk through **every step** one line at a time (substitution, unit conversions, algebraic rearrangement, arithmetic), stating what changed and *why*.
+   - Carry units through the steps, state the final answer clearly **with units**, and add a brief **sanity check** (sign, magnitude, or physical meaning).
 
-**Completion criterion:** Approved outline covered in full, every complex term explained plainly with everyday examples, formatting rules applied, and all gaps marked `[NEEDED: ...]`.
+**Completion criterion:** Approved outline covered in full, every complex term explained plainly with everyday examples, formatting & step-by-step calculation rules applied, and all gaps marked `[NEEDED: ...]`.
 
 ## 4. QA (Beginner Persona)
 
@@ -53,6 +57,7 @@ Dispatch a separate **QA sub-agent** with only the draft and this checklist.
 - [ ] Every section makes sense to the beginner persona with zero prior knowledge.
 - [ ] Every complex term is broken down in layman terms with clear, everyday examples.
 - [ ] Every factual claim is accurate and traceable (zero hallucinations); missing specifics are marked `[NEEDED: ...]`.
+- [ ] Every equation/calculation defines every symbol (meaning + units), shows each step clearly with reasons, carries units through, and ends with a sanity check.
 - [ ] Visual formatting matches content type (code blocks, tables, monospace trees, LaTeX math) and flows cleanly.
 - [ ] No vague sentences, sudden jumps, filler, or redundancy remain.
 
