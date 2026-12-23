@@ -76,6 +76,7 @@ Inside each worker's clean context window:
 
 1. **Observe → Act → Verify** every meaningful action:
    - Prefer **accessibility tree / element indices** (`get_window_state`, `get_accessibility_tree`) before raw pixel coordinates — faster and less flaky.
+   - **Fallback when accessibility is unavailable or incomplete:** switch to **screen recording / visual capture** (screenshots + pixel-coordinate actions) to observe and drive the app. Never stall or guess when the accessibility tree is missing, empty, or does not reflect the visible UI.
    - When using pixel clicks, always use a **fresh `capture_id`** from the latest observation; never reuse a stale `capture_id`.
    - Operate inside **Desktop 2** only (never a virtual display); use the **CUA synthetic agent mouse only** (never the user's physical mouse) and keep the **agent cursor overlay and status pill ON** so progress is always visible. Only call `bring_to_front` inside Desktop 2 when needed (never steal focus on the user's Desktop 1).
    - Confirm every key action actually changed the screen state before moving on.
