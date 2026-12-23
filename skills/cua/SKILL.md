@@ -24,7 +24,7 @@ Confirm these fields in the **confirmed checklist** before launching any worker:
 | **Heartbeat** | Watchdog cadence checking progress toward the current gate (not a hard deadline) | Every `15 min` or `~15–20` UI actions |
 | **Retry cap** | Max distinct approaches when stuck on one blocker before logging `BLOCKED` | `3` distinct approaches |
 | **QA cadence & depth** | When QA runs (`none`, `final only`, `major gates`, `every step`) and depth (`light`, `standard`, `strict`) | Ask (user decides) |
-| **Desktop & indicators** | Isolated/new desktop + visible agent cursor & status pill | Required: new/isolated desktop, `agent_cursor` + status pill **ON** |
+| **Desktop & indicators** | **Desktop 2** (second OS desktop/workspace) — never a virtual display — with the CUA **agent synthetic mouse** (never the user's physical mouse) and visible agent cursor + status pill | Required: Desktop 2, agent mouse, `agent_cursor` + status pill **ON** |
 | **Stop boundaries** | Actions requiring pause/escalation (CAPTCHA/2FA, payments, irreversible deletes, external sends, login walls) | Pause & escalate on all |
 | **Run budget** | Target runtime or stop condition (e.g., 10+ hours, max hours, or all gates `[x]`) | Ask |
 
@@ -44,13 +44,15 @@ Confirm these fields in the **confirmed checklist** before launching any worker:
 ```
 
 2. Confirm `cua-driver` MCP health before dispatching workers (e.g., `health_report`, `list_apps` / `list_windows`; verify exact tool names against the connected MCP server).
-3. **Require an isolated/new desktop before any app actions:**
-   - First check if the connected `cua-driver` MCP exposes a native virtual display/workspace tool (e.g., `agent_display` on macOS or a virtual desktop/child session on Windows/Linux) and create/attach to one.
-   - If no native MCP tool is exposed, create or switch to a **new OS desktop/workspace** (macOS Space, Windows Virtual Desktop, or Linux workspace/Xvfb display) and launch target apps there.
-   - **Hard rule:** If isolation cannot be confirmed, **stop and ask the human** rather than clicking on the user's active primary desktop.
-4. **Enable visible working indicators:** Keep `cua-driver`'s synthetic **agent cursor overlay and session status pill ON** throughout the run (ensure `agent_cursor` is not disabled/`null` in config; call `set_agent_cursor_enabled(true)` if exposed by your MCP version) so the human can immediately see the agent moving, clicking, and actively working.
+3. **Use Desktop 2 — never a virtual display before any app actions:**
+   - Switch to **Desktop 2** (the second OS desktop/workspace: macOS Space 2, Windows virtual desktop 2, or Linux workspace 2) and launch target apps there.
+   - **Hard rules:**
+     - **Never use a virtual display** (no `agent_display`, no Xvfb/headless display, no separate virtual session).
+     - **Never move the user's physical mouse** or click with the host pointer. All pointer movement/clicks must go through the CUA driver's **synthetic agent mouse**.
+     - If Desktop 2 cannot be confirmed, **stop and ask the human** rather than acting on the user's primary desktop (Desktop 1).
+4. **Enable visible working indicators:** Keep `cua-driver`'s synthetic **agent cursor overlay (virtual mouse) and session status pill ON** throughout the run — enable and show the full visual status of the virtual mouse and session (ensure `agent_cursor` is not disabled/`null` in config; call `set_agent_cursor_enabled(true)` if exposed by your MCP version) so the human can immediately see the agent moving, clicking, and actively working.
 
-**Completion criterion:** Folder files exist with all gates `[ ]`, `cua-driver` MCP responds cleanly, the isolated/new desktop is active, and the agent cursor + status indicator are confirmed ON.
+**Completion criterion:** Folder files exist with all gates `[ ]`, `cua-driver` MCP responds cleanly, **Desktop 2** is active (no virtual display), the **CUA agent mouse** (never the user's physical mouse) is the only pointer in use, and the agent cursor + status pill are confirmed ON and visible.
 
 ## 3. Orchestrator Loop (Main Agent)
 
@@ -75,7 +77,7 @@ Inside each worker's clean context window:
 1. **Observe → Act → Verify** every meaningful action:
    - Prefer **accessibility tree / element indices** (`get_window_state`, `get_accessibility_tree`) before raw pixel coordinates — faster and less flaky.
    - When using pixel clicks, always use a **fresh `capture_id`** from the latest observation; never reuse a stale `capture_id`.
-   - Operate **inside the dedicated/isolated desktop** only; keep the **agent cursor overlay and status pill ON** so progress is always visible. Only call `bring_to_front` inside that isolated desktop when needed (never steal focus on the user's primary desktop).
+   - Operate inside **Desktop 2** only (never a virtual display); use the **CUA synthetic agent mouse only** (never the user's physical mouse) and keep the **agent cursor overlay and status pill ON** so progress is always visible. Only call `bring_to_front` inside Desktop 2 when needed (never steal focus on the user's Desktop 1).
    - Confirm every key action actually changed the screen state before moving on.
 2. **Screenshots liberally:** Save timestamped PNGs to `<project-folder>/screenshots/` — **on success, on key milestones, AND on errors/stucks** (e.g., `step01-milestone-login.png`, `step01-pass.png`, `step02-stuck-try1.png`). Keep raw images on disk and return only file paths + short observations in the packet.
 3. **Heartbeat watchdog (15 min / ~15–20 actions — NOT a deadline):**
