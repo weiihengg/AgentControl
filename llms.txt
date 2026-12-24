@@ -16,7 +16,7 @@
 - [README.md](./README.md): Repository overview and Quick Start
 
 ## Active skills
-- [skills/cua/SKILL.md](./skills/cua/SKILL.md): Run long (10+ hour) continuous Computer-Using Agent workflows via `cua-driver` MCP with a main orchestrator, fresh worker sub-agents, user-chosen local backup folder, evidence-based step gates, stall watchdogs, generous screenshots, alternate-approach retries, and user-defined QA.
+- [skills/cua/SKILL.md](./skills/cua/SKILL.md): Run long (10+ hour) continuous Computer-Using Agent workflows via the latest `cua-driver` MCP with a mandatory version/tool preflight, main orchestrator, fresh worker sub-agents, overnight one-shot autonomy, user-chosen local backup folder, evidence-based step gates, stall watchdogs, generous screenshots/recording, alternate-approach retries, and user-defined QA.
 - [skills/grill-with-docs/SKILL.md](./skills/grill-with-docs/SKILL.md): Stress-test a plan, design, or heavy workflow before starting (detailed writing, deep research, 10+ hr CUA, or project init) to remove every ambiguity. Maps decisions as a design tree, asks one question per turn, sharpens fuzzy terms into GLOSSARY.md, and records hard-to-reverse decisions as ADRs.
 - [skills/init-project/SKILL.md](./skills/init-project/SKILL.md): Initialize a local folder as a persistent project database for a research or long-term project. Use when starting a multi-phase project, setting up a local workspace folder, or locking rules, Definition of Done, and quality standards before execution.
 - [skills/learning/SKILL.md](./skills/learning/SKILL.md): Study workflow suite for class preparation, post-class quizzing, schedule tracking, learner profiling, and last-minute exam sprints.
